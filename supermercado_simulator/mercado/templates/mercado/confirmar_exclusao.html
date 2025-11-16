@@ -1,0 +1,65 @@
+<!-- mercado/templates/mercado/confirmar_exclusao.html -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Exclusão - Supermercado Simulator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-cart4"></i> Supermercado Simulator
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-danger text-white">
+                        <h4 class="card-title mb-0">
+                            <i class="bi bi-exclamation-triangle"></i> Confirmar Exclusão
+                        </h4>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="mb-4">
+                            <i class="bi bi-person-x display-1 text-danger"></i>
+                        </div>
+                        
+                        <h5>Tem certeza que deseja excluir este funcionário?</h5>
+                        
+                        <div class="alert alert-warning mt-3">
+                            <strong>Funcionário:</strong> {{ funcionario.nome }}<br>
+                            <strong>Email:</strong> {{ funcionario.email }}<br>
+                            <strong>Nota:</strong> {{ funcionario.nota }}/10
+                        </div>
+
+                        <p class="text-muted">
+                            <i class="bi bi-info-circle"></i> 
+                            Esta ação não pode ser desfeita.
+                        </p>
+
+                        <form method="post" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Sim, Excluir
+                            </button>
+                        </form>
+                        
+                        <a href="{% url 'lista_funcionarios' %}" class="btn btn-secondary">
+                            <i class="bi bi-x-lg"></i> Cancelar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
